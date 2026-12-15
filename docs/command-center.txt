@@ -1,0 +1,35 @@
+Stockroom Command Center
+
+Run npm.cmd run build then npm.cmd start. Sign in and select Command Center, labeled AI on narrow screens.
+The server reads GEMINI_API_KEY and optionally GEMINI_MODEL from the ignored project .env.
+Default model is gemini-3.1-flash-lite. Restart after configuration changes. No browser key is required.
+
+Examples
+- Show inventory for IX3088-500, then compare it with sales for that SKU.
+- Estimate replenishment for 14 days using the last 30 days of sales.
+- Generate a dashboard for the last 7 days.
+- Export all low-stock products as Excel.
+- Download last month's sales as CSV.
+- Attach sample-data/inventory.csv and ask to import the spreadsheet. Check each row and confirm or cancel.
+- Attach a sales file and ask to validate only. Reattach when ready for an import proposal.
+
+Files use the first worksheet, a header and up to 5,000 rows, 2 MB maximum. Use plain values and ISO dates.
+Inventory columns are sku,stock. Sales columns are sku,quantity,unit_price,sold_on.
+Stock adjustments set an absolute count. Sales append and can duplicate prior imports. Deletion archives products.
+Low stock means fewer than 10 units by default. Suggested replenishment is the positive shortfall between
+current units and average daily sales times requested coverage rounded up. This estimate excludes inbound orders.
+
+The authenticated POST endpoints /api/ai/upload, /api/ai/chat and /api/ai/decision use the same JWT or viewer key
+middleware as the operational API. The model never receives a decision token or raw file. Gemini receives prompts,
+recent context and selected tool result data. Treat narrative answers as summaries and check the record cards.
+A command can make up to six model requests and eight tool calls with a 45-second model loop budget.
+A proposal, export, dashboard or file preview ends the turn. Ask for additional actions in a follow-up.
+Approvals are one-time and expire after five minutes. They reference server-held validated operations.
+The UI displays the last 24 messages. Server conversation context includes up to six recent exchanges.
+Sessions expire after 30 minutes. Restarting the single process clears all conversations, uploads and pending decisions.
+This version requires a shared store before scaling to multiple processes. Use New chat after expiry.
+Read results are limited to 30 displayed rows. Spreadsheet exports include all matching records.
+
+Build before tests. npm.cmd run test:ai is local. npm.cmd run test:ai:live and npm.cmd run test:browser:live
+use the configured Gemini account and disposable embedded PostgreSQL. Live tests can consume quota.
+The regular npm.cmd run test:browser checks existing flows and the Command Center layout without calling Gemini.

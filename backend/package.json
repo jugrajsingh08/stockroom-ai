@@ -1,0 +1,30 @@
+{
+  "name": "backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@google/genai": "latest",
+    "@modelcontextprotocol/sdk": "1",
+    "@supabase/supabase-js": "^2",
+    "@types/pg": "^8.23.1",
+    "bcryptjs": "^3",
+    "dotenv": "^17",
+    "express": "^5",
+    "express-rate-limit": "^8.7.6",
+    "jsonwebtoken": "^9",
+    "pg": "^8.23.1",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "zod": "^4",
+    "ipaddr.js": "1.9.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5",
+    "@types/jsonwebtoken": "^9"
+  }
+}

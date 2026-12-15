@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@layer base {
+  body {
+    @apply bg-[#f5f7f6] text-[#172e29] text-sm antialiased;
+  }
+  button,
+  select,
+  input {
+    @apply border border-slate-200 rounded-xl bg-white px-3 py-2;
+  }
+  button,
+  select {
+    @apply cursor-pointer;
+  }
+  button,
+  .primary {
+    @apply flex items-center justify-center gap-2 font-medium transition-colors;
+  }
+  button:hover {
+    @apply bg-slate-100;
+  }
+  button:disabled {
+    @apply opacity-50;
+  }
+  button svg,
+  .primary svg {
+    @apply size-4;
+  }
+  aside button {
+    @apply bg-transparent border-0 text-white/80 justify-start px-4 py-3;
+  }
+  aside button:hover {
+    @apply bg-white/10;
+  }
+  form input {
+    @apply block w-full mt-1.5;
+  }
+  h1 {
+    @apply text-3xl font-bold tracking-tight mt-1;
+  }
+  h2 {
+    @apply text-lg font-semibold tracking-tight;
+  }
+  small {
+    @apply opacity-75 text-xs;
+  }
+  table {
+    @apply w-full text-left whitespace-nowrap;
+  }
+  td,
+  th {
+    @apply py-3 px-3 border-b border-slate-100;
+  }
+  th {
+    @apply sticky top-0 bg-slate-50 text-xs font-medium text-slate-500;
+  }
+  td:first-child {
+    @apply font-medium;
+  }
+  a:hover {
+    @apply underline;
+  }
+}
+.panel {
+  @apply rounded-2xl bg-white p-4 md:p-6 border border-black/5 shadow-sm;
+}
+.primary {
+  @apply bg-[#17463b] text-white rounded-xl px-4 py-2 hover:bg-emerald-800;
+}
+.active {
+  @apply bg-lime-300 text-[#112c29] hover:bg-lime-200;
+}
+.recharts-cartesian-axis {
+  font-size: 11px;
+}
+@media (max-width: 639px) {
+  aside nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+  }
+  aside nav button {
+    flex-direction: column;
+    font-size: 11px;
+    padding: 9px 0;
+    gap: 4px;
+  }
+  table,
+  tbody {
+    display: block;
+    white-space: normal;
+  }
+  thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 0;
+    border-top: 1px solid #e1e9e5;
+  }
+  tbody td {
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  tbody td:first-child {
+    grid-column: 1/-1;
+    font-weight: 600;
+  }
+  tbody td:nth-child(odd):not(:first-child) {
+    text-align: right;
+  }
+  tbody td:last-child div {
+    justify-content: end;
+  }
+  table.sales td:nth-child(4)::before {
+    content: "Units · ";
+  }
+  table.sales td:nth-child(5)::before {
+    content: "Each · ";
+  }
+  table.sales td:last-child {
+    grid-column: 1/-1;
+    font-weight: 600;
+  }
+  table.sales td:last-child::before {
+    content: "Total · ";
+  }
+}
+
+@media (max-width: 639px) {
+  table.ai-table {
+    display: table;
+    white-space: nowrap;
+  }
+  table.ai-table thead {
+    position: static;
+    clip-path: none;
+    width: auto;
+    height: auto;
+    overflow: visible;
+  }
+  table.ai-table tbody {
+    display: table-row-group;
+  }
+  table.ai-table tbody tr {
+    display: table-row;
+  }
+  table.ai-table td {
+    padding: 8px;
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "name": "Stockroom",
+  "version": "1.0.0",
+  "base": "/api/agent/v1",
+  "openapi": "/openapi.json",
+  "mcp": {
+    "endpoint": "/mcp",
+    "transports": [
+      "stdio",
+      "streamable-http"
+    ]
+  },
+  "authentication": "X-API-Key",
+  "tools": "/api/agent/v1/tools",
+  "policy": "Mutation requests require human admin approval. Keys cannot approve.",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/agent/v1",
+      "summary": "Discover capabilities"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/v1/products",
+      "summary": "Active product catalog"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/v1/products/{id}",
+      "summary": "Get product by integer ID"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/v1/inventory",
+      "summary": "Current stock"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/v1/inventory/low-stock",
+      "summary": "Stock below threshold"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/v1/sales",
+      "summary": "Historical sales"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/v1/dashboard",
+      "summary": "Dashboard totals and daily series"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/v1/tools",
+      "summary": "List granted tools"
+    },
+    {
+      "method": "POST",
+      "path": "/api/agent/v1/tools/{name}",
+      "summary": "Invoke a granted tool"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/v1/requests/{id}",
+      "summary": "Check own proposal status"
+    }
+  ]
+}

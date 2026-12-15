@@ -1,0 +1,7 @@
+{
+ "name":"Adidas",
+ "slug":"adidas-demo",
+ "url":"https://www.adidas.com/",
+ "csv":"adidas.csv",
+ "days":90
+}

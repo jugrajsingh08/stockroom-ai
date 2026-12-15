@@ -1,0 +1,37 @@
+{
+  "name": "admin-platform",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "backend",
+    "mcp-server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "start": "node backend/dist/index.js --production",
+    "mcp": "node mcp-server/dist/index.js",
+    "test": "node backend/test.mjs",
+    "test:browser": "node backend/test.mjs --browser",
+    "test:ai": "node backend/ai-test.mjs",
+    "test:ai:live": "node backend/ai-test.mjs --live",
+    "test:browser:live": "node backend/test.mjs --browser --live",
+    "test:agents": "node backend/agent-test.mjs",
+    "test:brand": "node backend/brand-test.mjs",
+    "spec": "node backend/spec.mjs",
+    "brand": "node backend/brand-demo.mjs",
+    "migrate:agents": "node backend/migrate.mjs",
+    "test:visual": "node backend/visual.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "axe-core": "^4.14.1",
+    "concurrently": "^9",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4",
+    "typescript": "^5.9"
+  }
+}

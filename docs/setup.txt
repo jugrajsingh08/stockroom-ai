@@ -1,0 +1,64 @@
+Stockroom assessment | Node 22.19 | Windows PowerShell
+
+Run npm.cmd ci on a fresh checkout. Use npm.cmd run dev for Vite and Express.
+For a local production-build preview run npm.cmd run build then npm.cmd start. Open http://127.0.0.1:43123.
+The server binds to loopback only. A public deployment needs a same-host HTTPS reverse proxy or equivalent configuration.
+Run npm.cmd run test:browser with Chrome installed after building for disposable browser and API tests.
+Run npm.cmd run typecheck and npm.cmd test after building. Tests use an isolated memory database.
+Run one local backend at a time. The embedded PostgreSQL data directory is .local-db.
+
+The current workspace has a private .env. For a fresh checkout copy .env.example to .env.
+Generate separate random values for JWT_SECRET, ADMIN_PASSWORD, MANAGER_PASSWORD and VIEWER_API_KEY.
+Use 32 random bytes encoded as hexadecimal for each. Never commit these values.
+Admin uses admin@demo.test and ADMIN_PASSWORD. Inventory Manager uses manager@demo.test and MANAGER_PASSWORD.
+Embedded startup provisions these users and the viewer when their variables are supplied. Cloud provisioning requires PROVISION_DEMO=true.
+Removing a variable alone does not revoke an existing credential.
+
+Supabase
+1. Stop the local server. Use a clean assessment project. In Supabase SQL Editor run backend/sql/schema.sql once.
+   Run backend/sql/seed.sql once only for an empty demo catalog. Expect 15 products, 15 inventory rows and 555 sales.
+   These are baseline scripts, not repeatable migrations. Back up existing databases before applying changes.
+2. In Project > Connect choose Direct connection (IPv6) or Session pooler (IPv4), port 5432.
+   Copy the PostgreSQL URI into the ignored root .env in a local editor. Replace the password placeholder
+   with the percent-encoded database password. Keep the exact dashboard username and host. Remove URI query options.
+   Do not use an anon, publishable or service role API key as the database password.
+3. Set DB_MODE=supabase and DATABASE_URL to that URI. Preserve the random JWT_SECRET (minimum 32 characters).
+   TLS certificate verification is mandatory. For a private CA, download the database CA from Supabase Database Settings,
+   save it under .private/supabase-ca.crt and set DATABASE_CA_FILE=.private/supabase-ca.crt.
+   Leave this variable blank for a publicly trusted chain. Never bypass certificate verification.
+4. For a disposable assessment project only, set PROVISION_DEMO=true with unique ADMIN_PASSWORD, MANAGER_PASSWORD and
+   VIEWER_API_KEY values. Start once, then set PROVISION_DEMO=false and restart. Existing accounts remain active.
+   Set NODE_ENV=production for cloud runtime to refuse embedded fallback. Keep it unset for local embedded development.
+   Run npm.cmd run build and npm.cmd start. Verify both logins and dashboard counts. Confirm anonymous Data API access
+   cannot return records from any of the six tables. Local automated tests intentionally never use the remote URI.
+5. The assessment connection needs table-owner access because RLS has no public policies. Use a dedicated restricted role
+   with explicit server-only policies and grants before wider deployment. Never send database credentials to a browser.
+   SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY belong only to the unused SDK helper. Leave them blank for pg.
+6. Return to local mode by clearing DATABASE_URL and DATABASE_CA_FILE, setting DB_MODE=embedded and unsetting NODE_ENV.
+
+Gemini
+Open https://aistudio.google.com/apikey and create a key in the intended project. Restrict it to the Gemini API.
+Store it only as GEMINI_API_KEY in root .env. Avoid a conflicting GOOGLE_API_KEY in the shell.
+The SDK is installed but no application code currently calls Gemini. Setting a key alone does not enable AI.
+Use a host secret manager for deployment. Never paste .env into chat, logs or shell history or use VITE_ secret names.
+Keep this workspace's existing .env intact when adding variables. Shell variables take precedence over dotenv.
+
+API
+GET /api/health and POST /api/login (JSON email and password) are public.
+For other endpoints send Authorization Bearer with the returned token or X-API-Key with the viewer key.
+GET /api/me, /api/products, /api/inventory, /api/sales and /api/dashboard?days=30 support all roles.
+Admin can GET /api/audit, POST /api/products, PUT /api/products/:id and DELETE /api/products/:id.
+Product fields are sku, name, category, price and source_url (HTTPS). Archive retains SKU and sales history.
+Admin and manager can PATCH /api/inventory/:productId with a numeric stock field.
+GET /api/{inventory|sales}/export?format=csv or format=xlsx returns an import-compatible file.
+POST /api/{inventory|sales}/import accepts raw application/octet-stream files up to 2 MB and 5000 rows.
+Use sample-data headers and YYYY-MM-DD text dates. First worksheet only. Stock replaces counts by SKU.
+Historical sales append without adjusting stock. Reimporting sales duplicates records.
+The initial inventory, sales and example files are synthetic. Names, style codes and reference USD list prices
+come from Nike US product listings. Each product links to its source. Availability and prices can change.
+Gemini and MCP business tools are outside this base implementation.
+
+Phase 3 and 4 updates
+See docs/agents.md for roles and MCP. Managers can now create and edit products. Only admins archive products.
+Analyst uses analyst@demo.test and ANALYST_PASSWORD. See docs/deployment.md for migration 002 before using cloud key management.
+Use docs/brand-setup.md for isolated brand demos. Never point brand setup at production.

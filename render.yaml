@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: stockroom
+    runtime: node
+    numInstances: 1
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.19.0"
+      - key: NODE_ENV
+        value: production
+      - key: DB_MODE
+        value: supabase
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_CA_FILE
+        value: /etc/secrets/supabase-ca.crt
+      - key: PROVISION_DEMO
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.1-flash-lite
+      - key: PUBLIC_ORIGIN
+        sync: false
