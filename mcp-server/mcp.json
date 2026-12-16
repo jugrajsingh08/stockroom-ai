@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "stockroom": {
+      "command": "node",
+      "args": [
+        "C:/path/to/stockroom-ai/mcp-server/dist/index.js"
+      ],
+      "env": {
+        "STOCKROOM_MCP_URL": "http://127.0.0.1:43123/mcp"
+      }
+    }
+  }
+}
