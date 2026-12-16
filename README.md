@@ -6,6 +6,17 @@ Stockroom manages a Nike catalog with synthetic inventory and sales. Staff can i
 
 The free Render instance may need time to wake up. The demo uses isolated data and replays tool selection offline. The application executes the tools locally. Live Gemini responses and hosted test credentials require separate verification.
 
+## Explore the project
+
+| Start here | What to look for |
+| --- | --- |
+| [Live demo](https://stockroom-iv6i.onrender.com/) | Sign in with a test account to explore the catalog, inventory and sales dashboard. |
+| [Watch without signing in](https://github.com/jugrajsingh08/stockroom-ai/releases/tag/assessment-demo) | Jump to 00:36 for Excel, 01:12 for prompt replay, 03:00 for dashboards, 03:36 for JSON or 04:12 for MCP. |
+| [Architecture](docs/architecture.md) and [permissions](docs/auth-rbac.md) | Trace how a request reaches the database and which actions require approval. |
+| [Sample MCP client](mcp-server/mcp.json) and [agent examples](docs/agents.md) | Connect a client and compare stock for the same SKU across the UI, JSON and MCP. |
+
+[Source on GitHub](https://github.com/jugrajsingh08/stockroom-ai) · [More projects](https://github.com/jugrajsingh08#selected-work)
+
 ## Run locally
 
 Use Node.js 22.19.0 and npm from the repository root. Start with a clean environment without production variables. In PowerShell run
